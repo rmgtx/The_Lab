@@ -8,3 +8,7 @@ wrangler.jsonc
 .assetsignore
 .gitignore
 .wrangler
+docs/demo.gif
+docs/cards.png
+docs/gallery.png
+docs/workbench.png

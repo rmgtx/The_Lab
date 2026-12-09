@@ -1,29 +1,60 @@
-# The Lab
+<p align="center">
+  <a href="https://the-lab.rmgtx.workers.dev"><img src="docs/banner.png" alt="The Lab: an interaction library of animated buttons, cards and carousels" width="100%"></a>
+</p>
 
-**An interaction library: 111 animated buttons plus 12 cards and carousels. Preview them live, recolor all of them at once, and copy any one as HTML + CSS or a React component.**
+<p align="center">
+  <a href="https://the-lab.rmgtx.workers.dev"><img alt="Live site" src="https://img.shields.io/badge/live-the--lab.rmgtx.workers.dev-D4FF3A?style=flat-square&labelColor=0A0A0A"></a>
+  <img alt="123 components" src="https://img.shields.io/badge/components-123-2F45FF?style=flat-square&labelColor=0A0A0A">
+  <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-EF4444?style=flat-square&labelColor=0A0A0A">
+  <img alt="Copy as HTML + CSS or React" src="https://img.shields.io/badge/copy%20as-HTML%20%2B%20CSS%20%C2%B7%20React-FFFFFF?style=flat-square&labelColor=0A0A0A">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-FFFFFF?style=flat-square&labelColor=0A0A0A"></a>
+</p>
 
-**[Open the live site →](https://the-lab.rmgtx.workers.dev)**
+<p align="center">
+  <a href="https://the-lab.rmgtx.workers.dev"><b>Open the live site</b></a> ·
+  <a href="#whats-inside">What's inside</a> ·
+  <a href="#use-it-in-your-project">Use it</a> ·
+  <a href="#the-workbench">Workbench</a> ·
+  <a href="#add-your-own">Add your own</a>
+</p>
 
-![The Lab: the button library with its top bar](docs/preview.png)
+---
 
-The Lab is a single-page library of interactive pieces for websites and products: buttons, from quiet hover states to spring physics, water ripples and click feedback, plus cards and carousels that tilt, flip, swipe and glide. Everything reads from one shared five-color palette, so you can see the whole collection in your brand's colors before you copy a thing.
+**The Lab** is a single-page library of interactive pieces for websites and digital products. Hover, tab or tap anything to see it move, recolor the whole collection to your brand in one click, then copy the piece you like as self-contained **HTML + CSS** or a **React component**.
+
+No framework, no build step, no dependencies: one HTML file and a little vanilla JavaScript.
+
+<p align="center">
+  <img src="docs/demo.gif" alt="A tour of The Lab: a holographic card tilting, a pricing card flipping, a deck fanning out, ripple buttons, a spotlight grid and accordion panels" width="100%">
+</p>
 
 ## Highlights
 
-- **123 components in two categories:** 111 buttons in 17 sections, and 12 cards & carousels in 2 sections, each with a short description of what it does
-- **Category filter:** show everything, or just buttons or just cards & carousels
-- **Live palette:** five color variables (Ink, Paper, Accent, Pop, Signal) plus a preview background, all editable with color pickers
-- **Randomizer with locks:** generate a matching palette in one click, and lock any color you want to keep
-- **Presets:** Default, Midnight, Sunset, Forest and Mono
-- **One-click copy** as self-contained HTML + CSS, or as a React component with its CSS included
-- **Shared base option:** paste the shared variables and styles once, then copy slim per-button snippets
-- **No dependencies:** plain HTML, CSS and a little vanilla JavaScript; nothing to install or build
-- **Accessible by default:** real `<button>` elements, visible focus rings, keyboard support, correct ARIA states on toggles, and every animation switches off for people who prefer reduced motion
-- **Works on phones:** tap any button to preview its effect
+|  |  |
+| --- | --- |
+| **123 components** | 111 buttons in 17 sections, plus 12 cards & carousels, each with a one-line description |
+| **Your colors, everywhere** | Five palette variables (Ink, Paper, Accent, Pop, Signal) and a preview background, with presets and a randomizer that respects locked colors |
+| **One-click copy** | Self-contained HTML + CSS, or a React component with its CSS included. Copies carry your current colors |
+| **Workbench** | Restyle a button's label, size, corners, icon, colors and motion, compare five side by side, and save favorites |
+| **Accessible by default** | Real buttons, visible focus, keyboard control for every carousel, correct ARIA states, live announcements, and no motion for people who prefer reduced motion |
+| **Works on phones** | Tap any piece to preview it; every layout holds at phone width |
 
-## The sections
+## What's inside
+
+### Cards & Carousels
+
+<p align="center"><img src="docs/cards.png" alt="The twelve cards and carousels" width="100%"></p>
+
+| Section | Pieces | What's in it |
+| --- | --- | --- |
+| Cards | 6 | **Holo Foil** (a card that tilts while a rainbow foil follows the pointer), **Spotlight Grid** (one light shared across a feature grid), **Flip Plan** (a pricing card that flips to show what's included), **Fan Deck**, **Border Beam** and **Reveal Card** |
+| Carousels | 6 | **Snap Rail** (a scroll-snapping shelf with a progress bar), **Cover Flow** (3D covers with reflections), **Swipe Deck** (drag to throw a card), **Story Reel** (stories with progress bars and a pause button), **Gallery Wipe** and **Accordion Panels** |
 
 ### Buttons
+
+<details>
+<summary><b>17 sections, 111 buttons</b> (click to expand)</summary>
+<br>
 
 | Section | Buttons | What it does |
 | --- | --- | --- |
@@ -45,142 +76,110 @@ The Lab is a single-page library of interactive pieces for websites and products
 | Stars & Sparkle | 5 | Bursting stars, a self-drawing constellation, shooting stars, a twinkling night sky and a supernova click |
 | 3D | 6 | A rolling cube, an extruded block, a flipping card, a split-flap departure board, an arcade button and a ringed planet |
 
-### Cards & Carousels
+</details>
 
-| Section | Pieces | What it does |
-| --- | --- | --- |
-| Cards | 6 | A holographic foil card that tilts, a feature grid sharing one light, a pricing card that flips, a deck that fans open, a comet circling the border and an illustration that wakes up |
-| Carousels | 6 | A scroll-snapping shelf, 3D cover flow, a swipe deck, stories with progress bars and a pause button, a wipe-in product gallery and accordion panels |
+<p align="center"><img src="docs/gallery.png" alt="All 111 buttons in their hover states" width="100%"></p>
 
-Every carousel works with a keyboard: arrow keys, real buttons, and status announcements for screen readers. Cards & carousels use their own shared base (the `.ui` class) and aren't part of the button workbench.
+## Use it in your project
 
-![All 111 buttons in their hover states](docs/gallery.png)
+1. Open the [live site](https://the-lab.rmgtx.workers.dev) and find a piece you like. Use the **Everything / Buttons / Cards & Carousels** filter or the **Sections** menu to get around.
+2. Pick your colors under **Colors**, or press the dice to randomize them. Lock any color you want to keep.
+3. Click **Copy HTML** or **Copy React** and paste. The copy carries your colors as CSS variables at the top, so you can still fine-tune them by hand.
 
-## Run it
-
-Open `index.html` in any modern browser. That's it.
-
-To serve it locally instead:
-
-```bash
-npx serve .
-# or
-python3 -m http.server
-```
-
-## Use a button in your project
-
-### Customize & Preview workbench
-
-![The workbench with five buttons in its comparison tray](docs/workbench.png)
-
-Open **Workbench** in the top bar for the dedicated workbench.
-The **Library** tab contains the gallery; its **Colors** menu holds the palette. Select **Add to
-workbench** on any library card to open it in the comparison tray. Deep links and
-browser Back/Forward select the appropriate section.
-The tray holds up to five buttons with live previews. Select a button's name to
-edit it; use its × to remove it. If the tray is full, choose which button to
-replace. Removed buttons keep their saved edits for when you add them again.
-
-- All 111 buttons support label, size, corners, icon, palette, slower/no motion,
-  and loading/success previews. Animated letters, repeated text, circular SVG text,
-  reflections, and JavaScript effects retain their structure. Icon-only controls
-  get an editable caption. Alternate action messages (e.g. “Order placed”) retain
-  their original wording.
-- Size scales complex compositions proportionally, preserving their geometry.
-  Preview frames fit wide designs to the available space; exported sizes are exact.
-- Drafts, the comparison tray, selected button, and preview settings save
-  automatically and survive reloads. Storage is local to this browser and address
-  (including the port); it is not synced across devices. Storage failures show a
-  visible notice, and malformed saved values are sanitized.
-- Give a version a name under **RIPSlop favorites** and select **Save as favorite**.
-  Up to 24 snapshots can be saved, including several versions of one button.
-  Loading a favorite copies it into the editor; later edits do not change the
-  saved snapshot. Save again to keep another version. Remove has an Undo action
-  until the page reloads or you remove another favorite.
-- **Reset this specimen** resets only the selected draft and takes the current
-  library palette. Favorites remain intact. **Use library colors** updates just
-  the draft's colors.
-- Workbench copies always include their CSS, independently of the gallery's shared
-  base checkbox. Each design has a scoped class so customized exports can coexist.
-- Exports start at rest; pinned preview states and the canvas background are omitted.
-  Loading and success previews are simulations, controlled by the consuming app.
-- React exports forward native button props and accept `disabled`, `loading`, and
-  `success`. The original five also accept `children`; other effects embed the
-  workbench label to preserve animated markup. Effect setup/cleanup remains intact.
-  HTML exports use native `disabled` and `data-status="loading"` / `data-status="success"`.
-
-The workbench lives in `workbench.js`, `workbench-adapters.js`, and `workbench.css`,
-and reads the existing button registry. Keep these files beside `index.html` when
-sharing the Lab. Adapters preserve required effect nodes when changing icons and
-use local clocks for slower JavaScript motion without changing browser globals.
-
-### Copy from the full library
-
-1. Find a button you like and pick your colors in the color bar (or press **Randomize**).
-2. Click **Copy HTML** or **Copy React**.
-3. Paste it. The copy carries your chosen colors as five CSS variables at the top, so you can still fine-tune them by hand.
-
-Using several buttons on one page? Click **Copy shared base** once, paste it into your page, then untick **Include shared base in copies** so each button copies on its own.
-
-Every effect also runs when you add the class `is-active` to the button, so you can trigger a hover effect from your own code.
-
-## Add a button
-
-Each button is one entry in the `BUTTONS` list inside `index.html`:
-
-```js
-{
-  group: 'click',            // which section it appears in
-  no: '31',
-  name: 'Submit Morph',
-  cls: 'cta-submit',         // unique class name
-  note: 'What the button does, in one sentence.',
-  css: `/* styles for .cta-submit */`,
-  html: `<button type="button" class="cta cta-submit">…</button>`,
-  setup: setupSubmit,        // optional: JavaScript for interactive buttons
+```css
+/* Every copy starts with your palette */
+:root {
+  --cta-ink: #0A0A0A;
+  --cta-paper: #FFFFFF;
+  --cta-accent: #2F45FF;
+  --cta-pop: #D4FF3A;
+  --cta-hot: #EF4444;
 }
 ```
 
-The page builds the card, the live preview, the code panel and both copy formats from that entry. Sections live in the `GROUPS` list just above it, and each section names its category from `CATEGORIES`.
+**Using several pieces on one page?** Click **Copy shared base** once, paste it into your page, then untick **Include shared base in copies** so each piece copies on its own.
 
-Cards and carousels live in the `COMPONENTS` list. Entries look the same, with `kind: 'ui'`, a root element with the classes `ui ui-yourname`, and an optional `wide: true` to give the preview two columns.
+**Triggering effects from code:** every hover effect also runs when you add the class `is-active`, so you can play it from your own scripts.
 
-## Browser support
+## The workbench
 
-Current versions of Chrome, Edge, Safari and Firefox. The buttons rely on CSS custom properties, `color-mix()` and, for a couple of effects, `offset-path` and `mask`.
+<p align="center"><img src="docs/workbench.png" alt="The workbench with five buttons in its comparison tray" width="100%"></p>
 
-## Credits
+Open **Workbench** in the top bar, or select **Add to workbench** on any button.
 
-Some sections began as riffs on open-source designs shared by the community on [Uiverse](https://uiverse.io), which publishes its elements under the MIT license. Thank you to everyone who shares their work there. Every button in The Lab has been rebuilt from scratch for the shared palette, both copy formats and accessibility.
+- **Restyle:** change the label, size, corners, icon, palette and motion speed of any of the 111 buttons, and preview its loading and success states. Animated letters, circular text and JavaScript effects keep their structure.
+- **Compare:** the tray holds five buttons side by side. When it's full, you choose which one to replace; removed buttons keep their edits.
+- **Keep favorites:** save up to 24 named snapshots, including several versions of one button. Loading a favorite never changes the saved copy, and removing one can be undone.
+- **Export:** workbench copies always include their CSS, with a scoped class so customized versions can live side by side. React exports forward native button props and accept `disabled`, `loading` and `success`.
+- **Saved locally:** drafts, the tray and your settings survive reloads in this browser.
 
-## Deploy
+## Add your own
 
-The site is served from Cloudflare Workers as static assets at
-[the-lab.rmgtx.workers.dev](https://the-lab.rmgtx.workers.dev). `wrangler.jsonc` serves the
-repository root; `.assetsignore` keeps tests, packages and config out of the upload.
+Every piece is one entry in a registry inside `index.html`. The page builds the card, the live preview, the code panel and both copy formats from it.
 
-```bash
-npx wrangler deploy
+```js
+{
+  group: 'click',            // the section it appears in
+  no: '31',
+  name: 'Submit Morph',
+  cls: 'cta-submit',         // unique class name
+  note: 'What it does, in one sentence.',
+  css: `/* styles for .cta-submit */`,
+  html: `<button type="button" class="cta cta-submit">…</button>`,
+  setup: setupSubmit,        // optional: JavaScript for interactive pieces
+}
 ```
 
-## Development checks
+- **Buttons** go in `BUTTONS` and use the `.cta` base.
+- **Cards & carousels** go in `COMPONENTS` with `kind: 'ui'`, a root with the classes `ui ui-yourname`, and an optional `wide: true` for a two-column preview.
+- **Sections** live in `GROUPS`, and each names its category from `CATEGORIES`.
+- **Setup functions** must be self-contained, because the copy buttons ship their source as-is.
 
-The site still runs without installation or a build. Optional development
-dependencies exercise the workbench and compile/render its generated React exports:
+## Project structure
+
+```
+index.html              The whole library: styles, registry, generators and page
+workbench.js            The customize & preview workbench
+workbench-adapters.js   Per-effect adapters that keep complex buttons intact
+workbench.css           Workbench and top bar styles
+tests/                  jsdom + esbuild + React checks for every component
+docs/                   README images
+wrangler.jsonc          Cloudflare Workers static-assets config
+```
+
+## Development
+
+The site runs without installation. Open `index.html` in a browser, or serve it:
+
+```bash
+npx serve .        # or: python3 -m http.server
+```
+
+Optional development dependencies run the test suite, which compiles and renders every React export and runs every HTML export:
 
 ```bash
 npm ci
 npm test
 ```
 
-Use a current Node LTS release (Node 24.15 or newer in the 24.x line).
-Checks cover reload persistence, immutable favorites, tray capacity and replacement,
-storage failures, state semantics, scoped/escaped HTML, React props, and clipboard
-fallback. Every registry entry is compiled as React and initialized as standalone HTML. Cards & carousels
-are also checked for the category filter, inert flip sides, keyboard control and live announcements. Browser checks should
-also cover keyboard focus and narrow layouts; DOM tests do not verify layout.
+Use a current Node LTS release (Node 24.15 or newer in the 24.x line). The checks cover the workbench (reload persistence, favorites, tray capacity, storage failures, scoped and escaped exports, React props, clipboard fallback) and the cards & carousels (category filter, inert flip sides, keyboard control and live announcements). DOM tests don't verify layout, so also check keyboard focus and narrow screens in a real browser.
+
+### Deploy
+
+The site is served from Cloudflare Workers as static assets at [the-lab.rmgtx.workers.dev](https://the-lab.rmgtx.workers.dev). `wrangler.jsonc` serves the repository root, and `.assetsignore` keeps tests, packages and config out of the upload.
+
+```bash
+npx wrangler deploy
+```
+
+## Browser support
+
+Current Chrome, Edge, Safari and Firefox. The library relies on CSS custom properties, `color-mix()`, `:has()` and, for a few effects, `offset-path`, `mask`, 3D transforms and registered custom properties (`@property`).
+
+## Credits
+
+Some button sections began as riffs on open-source designs shared by the community on [Uiverse](https://uiverse.io), which publishes its elements under the MIT license. Thank you to everyone who shares their work there. Every piece in The Lab has been rebuilt from scratch for the shared palette, both copy formats and accessibility.
 
 ## License
 
-[MIT](LICENSE). Use these buttons in personal and commercial projects.
+[MIT](LICENSE). Use anything here in personal and commercial projects.
