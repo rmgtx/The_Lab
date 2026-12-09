@@ -3,7 +3,7 @@
   'use strict';
   const host = document.getElementById('workbench');
   const specimens = BUTTONS;
-  document.getElementById('lab-library-count').textContent = specimens.length;
+  document.getElementById('lab-library-count').textContent = specimens.length + (typeof COMPONENTS === 'undefined' ? 0 : COMPONENTS.length);
   const simpleSpecimens = new Set(['cta-classic', 'cta-hard-press', 'cta-shine-sweep', 'cta-corner-trace', 'cta-deck']);
   let tray = [...simpleSpecimens], pendingAdd = null;
   const defaults = specimens.map(WorkbenchAdapters.labelFor);

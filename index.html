@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Lab · Animated Button Library</title>
-<meta name="description" content="111 animated call-to-action buttons with a live palette, randomizer and one-click copy as HTML + CSS or React.">
-<meta property="og:title" content="The Lab · Animated Button Library">
-<meta property="og:description" content="111 animated call-to-action buttons with a live palette, randomizer and one-click copy as HTML + CSS or React.">
+<title>The Lab · Interaction Library</title>
+<meta name="description" content="111 animated buttons plus cards and carousels, with a live palette, randomizer and one-click copy as HTML + CSS or React.">
+<meta property="og:title" content="The Lab · Interaction Library">
+<meta property="og:description" content="111 animated buttons plus cards and carousels, with a live palette, randomizer and one-click copy as HTML + CSS or React.">
 <meta property="og:image" content="docs/preview.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='18' width='52' height='28' rx='14' fill='%230A0A0A'/%3E%3Ccircle cx='22' cy='32' r='6' fill='%23D4FF3A'/%3E%3C/svg%3E">
 <style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -101,11 +101,27 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tap-hint{display:none;margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 @media (hover:none){.tap-hint{display:inline}}
 .groups{display:flex;flex-direction:column;gap:56px}
+.cat{display:flex;flex-direction:column;gap:56px;scroll-margin-top:76px}
+.cat-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:28px 0 0;border-top:2px solid var(--fg)}
+.cat:first-child .cat-head{border-top:0;padding-top:0}
+.cat-head h2{margin:0;font-size:clamp(28px,4vw,38px);font-weight:600;letter-spacing:-.035em}
+.cat-head span{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cat-head p{flex-basis:100%;margin:0;color:var(--muted);font-size:15px;max-width:64ch}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.cats button{appearance:none;font:inherit;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;
+  border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.cats button span{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.cats button:hover{border-color:var(--muted)}
+.cats button[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.cats button[aria-pressed="true"] span{color:inherit;opacity:.7}
+.cats button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card.ui-spec .stage{min-height:360px;padding:40px 20px;grid-template-columns:minmax(0,1fr);justify-items:center}
+@media (min-width:1100px){.card.wide{grid-column:span 2}}
 .group{display:flex;flex-direction:column;gap:20px}
 .group-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.group-head h2{margin:0;font-size:22px;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+.group-head h3{margin:0;font-size:22px;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
 .group-head p{margin:0;color:var(--muted);font-size:14px;max-width:62ch}
-.meta h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.015em}
+.meta h4{margin:0;font-size:17px;font-weight:600;letter-spacing:-.015em}
 .meta p{margin:0;color:var(--muted);font-size:14px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px 20px;margin-top:auto}
 .act{appearance:none;font:inherit;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:7px;
@@ -137,7 +153,7 @@ pre{margin:0;padding:14px 20px 20px;max-height:340px;overflow:auto;font-family:v
 
 <div class="wrap">
   <nav class="lab-nav" aria-label="Global navigation">
-    <span class="lab-brand" aria-hidden="true">Button Lab</span>
+    <span class="lab-brand" aria-hidden="true">The Lab</span>
     <div class="lab-tabs">
       <a href="#library" data-lab-view="library" aria-current="page">Library <span id="lab-library-count"></span></a>
       <a href="#workbench" data-lab-view="workbench">Workbench</a>
@@ -150,13 +166,14 @@ pre{margin:0;padding:14px 20px 20px;max-height:340px;overflow:auto;font-family:v
   </nav>
   <header class="top">
     <div>
-      <h1>Button Lab</h1>
-      <p>Animated call-to-action buttons, ready to paste. Hover, tab or tap a button to preview it, then copy it as HTML + CSS or as a React component.</p>
+      <h1>The Lab</h1>
+      <p>An interaction library: animated buttons, cards and carousels, ready to paste. Hover, tab or tap anything to preview it, then copy it as HTML + CSS or as a React component.</p>
+      <div class="cats" id="cats" role="group" aria-label="Show a category"></div>
     </div>
     <span class="count" id="count"></span>
   </header>
   <section id="workbench" class="workbench" role="main" aria-labelledby="wb-title" hidden></section>
-  <section id="library" aria-label="Button library">
+  <section id="library" aria-label="Component library">
   <section class="palette" id="palette-panel" aria-label="Colors and copy settings" hidden>
     <div class="pal-head"><span class="pal-title">Colors</span><button type="button" class="lab-icon" id="panel-close" aria-label="Close colors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
     <div class="pal-row">
@@ -170,7 +187,7 @@ pre{margin:0;padding:14px 20px 20px;max-height:340px;overflow:auto;font-family:v
       </div>
     </div>
   </section>
-  <main class="groups" id="groups" aria-label="Button library"></main>
+  <main class="groups" id="groups" aria-label="Component library"></main>
   </section>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -225,10 +242,34 @@ const REDUCED = `@media (prefers-reduced-motion: reduce) {
   }
 }`;
 
+const UI_BASE = `.ui {
+  --out: cubic-bezier(.22, 1, .36, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  position: relative; box-sizing: border-box;
+  font-size: 15px; line-height: 1.4; letter-spacing: -0.01em;
+  -webkit-tap-highlight-color: transparent;
+}
+.ui *, .ui *::before, .ui *::after { box-sizing: border-box; }
+.ui button { font: inherit; letter-spacing: inherit; }
+.ui svg { display: block; flex: none; }
+.ui:focus-visible, .ui :focus-visible { outline: 2px solid var(--cta-accent); outline-offset: 3px; }`;
+
+const UI_REDUCED = `@media (prefers-reduced-motion: reduce) {
+  .ui, .ui *, .ui *::before, .ui *::after {
+    transition-duration: .01ms !important; transition-delay: 0s !important; animation: none !important;
+  }
+}`;
+
 const ARROW = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>`;
 const ARROW_UR = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg>`;
 
 /* Sections: each button names its group (default 'dot'). */
+/* Categories hold sections; each section names its category (default 'buttons'). */
+const CATEGORIES = [
+  { id:'buttons', title:'Buttons', note:'Calls to action with personality: hover effects, physics, click feedback and more.' },
+  { id:'cards', title:'Cards & Carousels', note:'Content that moves: tilting, flipping and glowing cards, plus carousels you can scroll, swipe, flip through and fan open.' },
+];
+
 const GROUPS = [
   { id:'dot', title:'Expanding Dot', note:'A small dot that grows into an arrow as the button wakes up. Quiet at rest, unmistakable on hover. Pure CSS.' },
   { id:'neu', title:'Pointer Follow', note:'Buttons that react to where the pointer is: lifting toward it, leaning into it, lighting up under it. A few lines of JavaScript drive the spring motion.' },
@@ -247,6 +288,8 @@ const GROUPS = [
   { id:'fold', title:'Folds & Corners', note:'Paper-inspired buttons: dog-eared corners, a page that turns, a camera viewfinder, an envelope that opens, corners that fill in and a folded ribbon. Pure CSS.' },
   { id:'stars', title:'Stars & Sparkle', note:'Celestial buttons: stars that burst out on hover, a constellation that draws itself, shooting stars, a twinkling night sky and a click that goes supernova. Made for dark backgrounds.' },
   { id:'3d', title:'3D', note:'Real depth with CSS 3D transforms: a rolling cube, an extruded block, a flipping card, a split-flap departure board, an arcade button and a ringed planet. Pure CSS.' },
+  { id:'cards', cat:'cards', title:'Cards', note:'Cards that react: holographic foil, a light shared across a grid, a pricing card that flips, a deck that fans open, a comet circling the border and an illustration that wakes up.' },
+  { id:'carousels', cat:'cards', title:'Carousels', note:'Ways to move through content: a snapping shelf, 3D cover flow, a swipe deck, stories with progress bars, a wipe-in product gallery and accordion panels. Every one works with a keyboard.' },
 ];
 
 function boardHTML(from, to) {
@@ -3846,6 +3889,748 @@ const BUTTONS = [
 ];
 
 /* ============================================================
+   CARDS & CAROUSELS — setup functions (each is self-contained,
+   because the copy buttons ship the function source as-is).
+   ============================================================ */
+function setupHolo(el) {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tilt = reduced ? 0 : 1;
+  const s = makeSpring((x, y) => {
+    el.style.setProperty('--rx', `${(-y * 18 * tilt).toFixed(2)}deg`);
+    el.style.setProperty('--ry', `${(x * 22 * tilt).toFixed(2)}deg`);
+    el.style.setProperty('--mx', `${((x + 0.5) * 100).toFixed(1)}%`);
+    el.style.setProperty('--my', `${((y + 0.5) * 100).toFixed(1)}%`);
+  }, 170, 17);
+  const pos = (e) => {
+    const r = el.getBoundingClientRect();
+    const clamp = (v) => Math.max(-0.5, Math.min(0.5, v));
+    return [clamp((e.clientX - r.left) / r.width - 0.5), clamp((e.clientY - r.top) / r.height - 0.5)];
+  };
+  const enter = (e) => { if (e.pointerType === 'mouse') el.classList.add('lit'); };
+  const move = (e) => { if (e.pointerType === 'mouse') (reduced ? s.jump : s.set)(...pos(e)); };
+  const leave = () => { el.classList.remove('lit'); s.set(0, 0); };
+  el.addEventListener('pointerenter', enter);
+  el.addEventListener('pointermove', move);
+  el.addEventListener('pointerleave', leave);
+  return () => {
+    s.stop();
+    el.removeEventListener('pointerenter', enter);
+    el.removeEventListener('pointermove', move);
+    el.removeEventListener('pointerleave', leave);
+  };
+}
+
+function setupSpotGrid(el) {
+  const tiles = [...el.querySelectorAll('.tile')];
+  const move = (e) => {
+    for (const t of tiles) {
+      const r = t.getBoundingClientRect();
+      t.style.setProperty('--x', `${e.clientX - r.left}px`);
+      t.style.setProperty('--y', `${e.clientY - r.top}px`);
+    }
+  };
+  el.addEventListener('pointermove', move);
+  return () => el.removeEventListener('pointermove', move);
+}
+
+function setupFlip(el) {
+  const front = el.querySelector('.front');
+  const back = el.querySelector('.back');
+  const open = front.querySelector('.turn');
+  const close = back.querySelector('.turn');
+  const set = (flipped, focus) => {
+    el.classList.toggle('flipped', flipped);
+    open.setAttribute('aria-expanded', String(flipped));
+    front.toggleAttribute('inert', flipped);
+    back.toggleAttribute('inert', !flipped);
+    if (focus) (flipped ? close : open).focus({ preventScroll: true });
+  };
+  set(false, false);
+  const show = () => set(true, true);
+  const hide = () => set(false, true);
+  open.addEventListener('click', show);
+  close.addEventListener('click', hide);
+  return () => { open.removeEventListener('click', show); close.removeEventListener('click', hide); };
+}
+
+function setupRail(el) {
+  const track = el.querySelector('.track');
+  const prev = el.querySelector('.prev');
+  const next = el.querySelector('.next');
+  const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  const step = () => {
+    const slide = track.querySelector('.slide');
+    return slide ? slide.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
+  };
+  const update = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    const p = max > 0 ? track.scrollLeft / max : 0;
+    const w = track.scrollWidth ? track.clientWidth / track.scrollWidth : 1;
+    el.style.setProperty('--w', w.toFixed(4));
+    el.style.setProperty('--p', p.toFixed(4));
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= max - 2;
+  };
+  const go = (dir) => () => track.scrollBy({ left: dir * step(), behavior: smooth });
+  const back = go(-1);
+  const fwd = go(1);
+  prev.addEventListener('click', back);
+  next.addEventListener('click', fwd);
+  track.addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+  return () => {
+    prev.removeEventListener('click', back);
+    next.removeEventListener('click', fwd);
+    track.removeEventListener('scroll', update);
+    removeEventListener('resize', update);
+  };
+}
+
+function setupCoverflow(el) {
+  const covers = [...el.querySelectorAll('.cover')];
+  const dots = [...el.querySelectorAll('.dots button')];
+  const status = el.querySelector('.status');
+  let i = Math.floor(covers.length / 2);
+  const render = (announce) => {
+    covers.forEach((c, k) => {
+      const d = k - i;
+      const a = Math.abs(d);
+      const x = d === 0 ? 0 : Math.sign(d) * (74 + (a - 1) * 34);
+      c.style.transform = `translateX(${x}%) translateZ(${-a * 150}px) rotateY(${Math.sign(d) * -48}deg)`;
+      c.style.zIndex = String(10 - a);
+      c.style.opacity = a > 2 ? '0' : '1';
+      c.classList.toggle('now', d === 0);
+      c.setAttribute('aria-hidden', String(d !== 0));
+    });
+    dots.forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    if (announce) status.textContent = `${covers[i].querySelector('b').textContent}, ${i + 1} of ${covers.length}`;
+  };
+  const go = (n) => { i = Math.max(0, Math.min(covers.length - 1, n)); render(true); };
+  const onClick = (e) => {
+    const t = e.target.closest('button, .cover');
+    if (!t || !el.contains(t)) return;
+    if (t.classList.contains('prev')) go(i - 1);
+    else if (t.classList.contains('next')) go(i + 1);
+    else if (t.dataset.go) go(+t.dataset.go);
+    else if (t.classList.contains('cover')) go(covers.indexOf(t));
+  };
+  const onKey = (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); }
+  };
+  el.addEventListener('click', onClick);
+  el.addEventListener('keydown', onKey);
+  render(false);
+  return () => { el.removeEventListener('click', onClick); el.removeEventListener('keydown', onKey); };
+}
+
+function setupSwipe(el) {
+  const pile = el.querySelector('.pile');
+  const status = el.querySelector('.status');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cards = [...pile.querySelectorAll('.scard')];
+  let drag = null;
+  let busy = false;
+  const layout = () => cards.forEach((c, k) => {
+    c.dataset.pos = String(Math.min(k, 3));
+    c.style.zIndex = String(cards.length - k);
+    c.setAttribute('aria-hidden', String(k !== 0));
+  });
+  const fling = (dir) => {
+    if (busy) return;
+    busy = true;
+    const top = cards[0];
+    status.textContent = `${dir > 0 ? 'Saved' : 'Skipped'} ${top.dataset.name}`;
+    top.classList.remove('dragging');
+    top.classList.add('flying');
+    top.style.setProperty('--p', String(dir));
+    top.style.transform = `translate(${dir * 130}%, -6%) rotate(${dir * 24}deg)`;
+    top.style.opacity = '0';
+    setTimeout(() => {
+      top.classList.remove('flying');
+      top.style.transform = '';
+      top.style.opacity = '';
+      top.style.removeProperty('--p');
+      cards.push(cards.shift());
+      layout();
+      busy = false;
+    }, reduced ? 0 : 380);
+  };
+  const down = (e) => {
+    const card = e.target.closest('.scard');
+    if (busy || card !== cards[0] || e.button > 0) return;
+    drag = { card, x: e.clientX, y: e.clientY, dx: 0 };
+    card.setPointerCapture(e.pointerId);
+    card.classList.add('dragging');
+  };
+  const move = (e) => {
+    if (!drag) return;
+    drag.dx = e.clientX - drag.x;
+    const dy = (e.clientY - drag.y) * 0.3;
+    drag.card.style.transform = `translate(${drag.dx}px, ${dy}px) rotate(${drag.dx * 0.07}deg)`;
+    drag.card.style.setProperty('--p', Math.max(-1, Math.min(1, drag.dx / 110)).toFixed(3));
+  };
+  const up = () => {
+    if (!drag) return;
+    const { card, dx } = drag;
+    drag = null;
+    if (Math.abs(dx) > 90) { fling(Math.sign(dx)); return; }
+    card.classList.remove('dragging');
+    card.style.transform = '';
+    card.style.removeProperty('--p');
+  };
+  const onClick = (e) => {
+    const b = e.target.closest('.btns button');
+    if (b) fling(b.classList.contains('yes') ? 1 : -1);
+  };
+  const onKey = (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); fling(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); fling(1); }
+  };
+  pile.addEventListener('pointerdown', down);
+  pile.addEventListener('pointermove', move);
+  pile.addEventListener('pointerup', up);
+  pile.addEventListener('pointercancel', up);
+  el.addEventListener('click', onClick);
+  el.addEventListener('keydown', onKey);
+  layout();
+  return () => {
+    pile.removeEventListener('pointerdown', down);
+    pile.removeEventListener('pointermove', move);
+    pile.removeEventListener('pointerup', up);
+    pile.removeEventListener('pointercancel', up);
+    el.removeEventListener('click', onClick);
+    el.removeEventListener('keydown', onKey);
+  };
+}
+
+function setupStories(el) {
+  const slides = [...el.querySelectorAll('.slide')];
+  const bars = [...el.querySelectorAll('.bars span')];
+  const pause = el.querySelector('.pause');
+  let i = 0;
+  const show = (n) => {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => {
+      s.classList.toggle('now', k === i);
+      s.setAttribute('aria-hidden', String(k !== i));
+    });
+    bars.forEach((b, k) => {
+      b.classList.remove('now');
+      b.classList.toggle('done', k < i);
+    });
+    void bars[i].offsetWidth; // restart the fill animation
+    bars[i].classList.add('now');
+  };
+  const onEnd = (e) => { if (e.target.parentElement === bars[i]) show(i + 1); };
+  const onClick = (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b === pause) {
+      const paused = el.classList.toggle('paused');
+      pause.setAttribute('aria-pressed', String(paused));
+      pause.setAttribute('aria-label', paused ? 'Play stories' : 'Pause stories');
+    } else if (b.classList.contains('prev')) show(i - 1);
+    else if (b.classList.contains('next')) show(i + 1);
+  };
+  el.addEventListener('animationend', onEnd);
+  el.addEventListener('click', onClick);
+  show(0);
+  return () => { el.removeEventListener('animationend', onEnd); el.removeEventListener('click', onClick); };
+}
+
+function setupGallery(el) {
+  const shots = [...el.querySelectorAll('.shot')];
+  const thumbs = [...el.querySelectorAll('.thumbs button')];
+  const idx = el.querySelector('.idx');
+  let i = 0;
+  const show = (n, focus) => {
+    if (n === i) return;
+    shots.forEach((s) => s.classList.remove('was'));
+    const old = shots[i];
+    old.classList.remove('now');
+    old.classList.add('was');
+    clearTimeout(el._wipe);
+    el._wipe = setTimeout(() => old.classList.remove('was'), 650);
+    el.classList.toggle('rev', n < i); // wipe in from the side you are heading toward
+    void shots[n].offsetWidth;
+    i = n;
+    shots[i].classList.add('now');
+    thumbs.forEach((t, k) => { if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+    el.style.setProperty('--i', String(i));
+    idx.textContent = `${i + 1} / ${shots.length}`;
+    if (focus) thumbs[i].focus();
+  };
+  const onClick = (e) => {
+    const t = e.target.closest('.thumbs button');
+    if (t) show(thumbs.indexOf(t), false);
+  };
+  const onKey = (e) => {
+    const k = thumbs.indexOf(document.activeElement);
+    if (k < 0) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(Math.min(k + 1, thumbs.length - 1), true); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(Math.max(k - 1, 0), true); }
+  };
+  el.addEventListener('click', onClick);
+  el.addEventListener('keydown', onKey);
+  return () => { el.removeEventListener('click', onClick); el.removeEventListener('keydown', onKey); };
+}
+
+const UI_DARK = 'color-mix(in srgb, var(--cta-ink) 92%, var(--cta-accent))';
+const UI_CHEV_L = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>`;
+const UI_CHEV_R = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>`;
+
+/* Cards & Carousels: same shape as BUTTONS entries, plus `kind:'ui'` and an optional `wide` flag for the gallery. */
+const COMPONENTS = [
+{
+  group:'cards', no:'C01', name:'Holo Foil', cls:'ui-holo', kind:'ui', setup: setupHolo, stage: UI_DARK,
+  note:'A membership card with holographic foil. It tilts toward the pointer while a rainbow sheen and a glare follow it across the surface.',
+  css:`.ui-holo { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; width: 300px; max-width: 100%; perspective: 900px; }
+.ui-holo .tilt { border-radius: 18px; transform: rotateX(var(--rx)) rotateY(var(--ry)); }
+.ui-holo .face { position: relative; display: flex; flex-direction: column; height: 188px; padding: 20px 22px; border-radius: 18px; overflow: hidden; color: var(--cta-paper);
+  background: radial-gradient(130% 100% at 0% 0%, color-mix(in srgb, var(--cta-accent) 62%, var(--cta-ink)), var(--cta-ink) 72%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cta-paper) 18%, transparent), 0 30px 50px -30px color-mix(in srgb, var(--cta-accent) 80%, transparent); }
+.ui-holo .top { display: flex; align-items: center; justify-content: space-between; }
+.ui-holo .chip { width: 38px; height: 28px; border-radius: 6px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cta-ink) 25%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--cta-pop) 85%, var(--cta-paper)), color-mix(in srgb, var(--cta-pop) 45%, var(--cta-ink))); }
+.ui-holo .tier { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.ui-holo .num { margin-top: auto; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 19px; letter-spacing: .12em; }
+.ui-holo .who { display: flex; justify-content: space-between; margin-top: 6px; font-size: 13px; opacity: .72; }
+.ui-holo .foil, .ui-holo .glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; transition: opacity .5s var(--out); }
+.ui-holo .foil { opacity: .08; mix-blend-mode: color-dodge; background-size: 260% 260%, 6px 6px; background-position: var(--mx) var(--my), 0 0;
+  background-image: linear-gradient(115deg, transparent 25%, var(--cta-hot) 36%, var(--cta-pop) 44%, var(--cta-accent) 52%, var(--cta-hot) 60%, transparent 72%),
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--cta-paper) 22%, transparent) 0 1px, transparent 1px 3px); }
+.ui-holo .glare { opacity: 0; mix-blend-mode: overlay; background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, .8), transparent 52%); }
+.ui-holo:is(.lit, .is-active) .foil { opacity: .7; }
+.ui-holo:is(.lit, .is-active) .glare { opacity: 1; }
+.ui-holo.is-active:not(.lit) .foil { animation: ui-holo-sweep 2.4s ease-in-out infinite alternate; }
+@keyframes ui-holo-sweep { from { background-position: 0% 30%, 0 0; } to { background-position: 100% 70%, 0 0; } }`,
+  html:`<article class="ui ui-holo" aria-label="Founding member card">
+  <div class="tilt">
+    <div class="face">
+      <div class="top"><span class="chip" aria-hidden="true"></span><span class="tier">Founding member</span></div>
+      <span class="num">0042 · 2026</span>
+      <span class="who"><span>Your name here</span><span>Since Jan</span></span>
+      <span class="foil" aria-hidden="true"></span>
+      <span class="glare" aria-hidden="true"></span>
+    </div>
+  </div>
+</article>`
+},
+{
+  group:'cards', no:'C02', name:'Spotlight Grid', cls:'ui-spotgrid', kind:'ui', setup: setupSpotGrid, stage: UI_DARK,
+  note:'A feature grid sharing one light. As the pointer moves, every tile’s border and surface glows from the same spot, even across the gaps.',
+  css:`.ui-spotgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 148px)); gap: 8px; }
+.ui-spotgrid .tile { --x: 50%; --y: 50%; position: relative; padding: 16px; border-radius: 14px; overflow: hidden; color: var(--cta-paper);
+  background: color-mix(in srgb, var(--cta-paper) 5%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cta-paper) 10%, transparent); }
+.ui-spotgrid .tile::before, .ui-spotgrid .tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .45s var(--out); }
+.ui-spotgrid .tile::before { padding: 1px; background: radial-gradient(180px circle at var(--x) var(--y), color-mix(in srgb, var(--cta-accent) 50%, var(--cta-paper)), transparent 72%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.ui-spotgrid .tile::after { background: radial-gradient(240px circle at var(--x) var(--y), color-mix(in srgb, var(--cta-accent) 30%, transparent), transparent 65%); }
+.ui-spotgrid:is(:hover, .is-active) .tile::before, .ui-spotgrid:is(:hover, .is-active) .tile::after { opacity: 1; }
+.ui-spotgrid .tile > * { position: relative; z-index: 1; }
+.ui-spotgrid svg { display: block; width: 22px; height: 22px; margin-bottom: 20px; color: var(--cta-pop); }
+.ui-spotgrid b { display: block; font-size: 14px; font-weight: 600; }
+.ui-spotgrid small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.35; opacity: .62; }`,
+  html:`<div class="ui ui-spotgrid">
+  <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg><b>Fast</b><small>Loads in under a second</small></div>
+  <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><b>Private</b><small>Encrypted end to end</small></div>
+  <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"></path></svg><b>Synced</b><small>On every device</small></div>
+  <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><b>Global</b><small>Served from 300 cities</small></div>
+</div>`
+},
+{
+  group:'cards', no:'C03', name:'Flip Plan', cls:'ui-flip', kind:'ui', setup: setupFlip,
+  note:'A pricing card that leans in on hover, then flips over to list what’s included. Focus follows the flip, and the hidden side is out of reach until it turns.',
+  css:`.ui-flip { width: 280px; max-width: 100%; height: 300px; perspective: 1100px; }
+.ui-flip .inner { position: relative; height: 100%; transform-style: preserve-3d; transition: transform .8s var(--spring); }
+.ui-flip:not(.flipped):is(:hover, .is-active) .inner { transform: rotateY(-9deg); }
+.ui-flip.flipped .inner { transform: rotateY(180deg); }
+.ui-flip .side { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 24px; border-radius: 20px; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.ui-flip .front { background: var(--cta-paper); color: var(--cta-ink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--cta-ink) 10%, transparent), 0 26px 40px -28px color-mix(in srgb, var(--cta-ink) 60%, transparent); }
+.ui-flip .back { transform: rotateY(180deg); background: var(--cta-ink); color: var(--cta-paper); }
+.ui-flip .tag { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: var(--cta-pop); color: var(--cta-ink); font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+.ui-flip .price { margin: 20px 0 0; font-size: 15px; color: color-mix(in srgb, var(--cta-ink) 60%, transparent); }
+.ui-flip .price b { font-size: 46px; font-weight: 700; letter-spacing: -.045em; color: var(--cta-ink); }
+.ui-flip .pitch { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: color-mix(in srgb, var(--cta-ink) 65%, transparent); }
+.ui-flip .turn { appearance: none; border: 0; margin-top: auto; display: flex; align-items: center; justify-content: space-between; height: 46px; padding: 0 16px;
+  border-radius: 12px; background: var(--cta-ink); color: var(--cta-paper); font-weight: 600; cursor: pointer; }
+.ui-flip .turn svg { width: 18px; height: 18px; transition: transform .45s var(--spring); }
+.ui-flip .turn:hover svg { transform: rotate(-180deg); }
+.ui-flip .back .turn { justify-content: center; gap: 8px; background: var(--cta-paper); color: var(--cta-ink); }
+.ui-flip .back .head { margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--cta-pop); }
+.ui-flip ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ui-flip li { display: flex; align-items: center; gap: 10px; font-size: 15px; opacity: 0; transform: translateY(8px); transition: opacity .4s var(--out), transform .5s var(--out); }
+.ui-flip li::before { content: "✓"; display: grid; place-items: center; width: 20px; height: 20px; flex: none; border-radius: 50%; background: var(--cta-pop); color: var(--cta-ink); font-size: 11px; font-weight: 800; }
+.ui-flip.flipped li { opacity: 1; transform: none; transition-delay: calc(.35s + var(--i) * 70ms); }`,
+  html:`<div class="ui ui-flip">
+  <div class="inner">
+    <section class="side front" aria-label="Pro plan">
+      <span class="tag">Pro</span>
+      <p class="price"><b>$24</b> / month</p>
+      <p class="pitch">Everything a growing team needs to ship faster.</p>
+      <button type="button" class="turn" aria-expanded="false">See what’s included <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"></path></svg></button>
+    </section>
+    <section class="side back" aria-label="Included in Pro">
+      <p class="head">Included in Pro</p>
+      <ul>
+        <li style="--i: 0">Unlimited projects</li>
+        <li style="--i: 1">Shared workspaces</li>
+        <li style="--i: 2">Full version history</li>
+        <li style="--i: 3">Priority support</li>
+      </ul>
+      <button type="button" class="turn">${UI_CHEV_L} Back to plan</button>
+    </section>
+  </div>
+</div>`
+},
+{
+  group:'cards', no:'C04', name:'Fan Deck', cls:'ui-fan', kind:'ui',
+  note:'Three project cards stacked like a hand of cards. Hover or focus and they fan out with a springy stagger. Pure CSS.',
+  css:`.ui-fan { appearance: none; border: 0; margin: 0; padding: 0; display: block; width: 300px; max-width: 100%; height: 270px; background: none; color: var(--cta-ink); cursor: pointer; }
+.ui-fan .sheet { position: absolute; top: 14px; left: 50%; width: 150px; height: 190px; margin-left: -75px; overflow: hidden; border-radius: 14px;
+  transform-origin: 50% 115%; transition: transform .65s var(--spring);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--cta-ink) 8%, transparent), 0 18px 30px -18px color-mix(in srgb, var(--cta-ink) 65%, transparent); }
+.ui-fan .sheet i { position: absolute; }
+.ui-fan .s1 { background: var(--cta-accent); transform: rotate(-5deg); }
+.ui-fan .s1 i { left: -22px; bottom: -22px; width: 100px; height: 100px; border-radius: 50%; background: var(--cta-pop); }
+.ui-fan .s2 { background: var(--cta-hot); transform: rotate(4deg); transition-delay: 40ms; }
+.ui-fan .s2 i { top: 52px; left: 35px; width: 80px; height: 80px; border: 14px solid var(--cta-paper); border-radius: 50%; }
+.ui-fan .s3 { background: var(--cta-ink); transition-delay: 20ms; }
+.ui-fan .s3 i { top: 58px; left: 42px; width: 66px; height: 66px; border-radius: 10px; background: var(--cta-accent); transform: rotate(45deg); }
+.ui-fan .s3 i::after { content: ""; position: absolute; inset: 18px; border-radius: 50%; background: var(--cta-pop); }
+.ui-fan .label { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; }
+.ui-fan .label small { font-size: 13px; font-weight: 500; opacity: .55; }
+.ui-fan .label svg { width: 16px; height: 16px; transition: transform .45s var(--spring); }
+.ui-fan:is(:hover, :focus-visible, .is-active) .s1 { transform: translateX(-68px) translateY(6px) rotate(-14deg); }
+.ui-fan:is(:hover, :focus-visible, .is-active) .s2 { transform: translateX(68px) translateY(6px) rotate(14deg); }
+.ui-fan:is(:hover, :focus-visible, .is-active) .s3 { transform: translateY(-10px); }
+.ui-fan:is(:hover, :focus-visible, .is-active) .label svg { transform: translate(2px, -2px); }
+.ui-fan:active .s3 { transform: translateY(-4px) scale(.97); }
+.ui-fan:focus-visible { outline-offset: 6px; border-radius: 16px; }`,
+  html:`<button type="button" class="ui ui-fan" aria-label="View 3 case studies">
+  <span class="sheet s1" aria-hidden="true"><i></i></span>
+  <span class="sheet s2" aria-hidden="true"><i></i></span>
+  <span class="sheet s3" aria-hidden="true"><i></i></span>
+  <span class="label" aria-hidden="true">Case studies <small>3 projects</small> ${ARROW_UR}</span>
+</button>`
+},
+{
+  group:'cards', no:'C05', name:'Border Beam', cls:'ui-beam', kind:'ui', stage: UI_DARK,
+  note:'A slow comet of light circling an announcement card’s border on a loop. Pure CSS, using a registered angle property.',
+  css:`@property --ui-beam-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.ui-beam { width: 300px; max-width: 100%; padding: 22px; border-radius: 18px; color: var(--cta-paper);
+  background: color-mix(in srgb, var(--cta-paper) 5%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cta-paper) 10%, transparent); }
+.ui-beam .beam { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--cta-accent) 80%, transparent)); }
+.ui-beam .beam::before { content: ""; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit;
+  background: conic-gradient(from var(--ui-beam-a), transparent 0 68%, var(--cta-accent) 80%, var(--cta-pop) 88%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: ui-beam-spin 5s linear infinite; }
+.ui-beam .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--cta-pop); background: color-mix(in srgb, var(--cta-pop) 14%, transparent); }
+.ui-beam .title { margin: 14px 0 6px; font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
+.ui-beam .body { margin: 0; font-size: 14px; line-height: 1.45; opacity: .7; }
+.ui-beam .more { appearance: none; border: 0; margin-top: 18px; padding: 0; display: inline-flex; align-items: center; gap: 6px; background: none; color: var(--cta-paper); font-weight: 600; cursor: pointer; }
+.ui-beam .more svg { width: 16px; height: 16px; transition: transform .4s var(--spring); }
+.ui-beam .more:hover svg { transform: translateX(4px); }
+@keyframes ui-beam-spin { to { --ui-beam-a: 360deg; } }`,
+  html:`<article class="ui ui-beam">
+  <span class="beam" aria-hidden="true"></span>
+  <span class="tag">New</span>
+  <p class="title">Version 2.0 is here</p>
+  <p class="body">Faster builds, a fresh dashboard and dark mode everywhere.</p>
+  <button type="button" class="more">Read the notes ${ARROW}</button>
+</article>`
+},
+{
+  group:'cards', no:'C06', name:'Reveal Card', cls:'ui-reveal', kind:'ui',
+  note:'An article card whose illustration wakes up on hover: the sun rises, the hills drift apart and a summary slides open. Pure CSS.',
+  css:`.ui-reveal { width: 280px; max-width: 100%; overflow: hidden; border-radius: 18px; background: var(--cta-paper); color: var(--cta-ink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--cta-ink) 9%, transparent), 0 24px 40px -30px color-mix(in srgb, var(--cta-ink) 60%, transparent);
+  transition: transform .5s var(--out), box-shadow .5s var(--out); }
+.ui-reveal .art { position: relative; height: 150px; overflow: hidden; background: linear-gradient(180deg, var(--cta-accent), color-mix(in srgb, var(--cta-accent) 45%, var(--cta-paper))); }
+.ui-reveal .art i { position: absolute; transition: transform .8s var(--out); }
+.ui-reveal .sun { left: 58%; top: 70px; width: 54px; height: 54px; border-radius: 50%; background: var(--cta-pop); box-shadow: 0 0 40px color-mix(in srgb, var(--cta-pop) 70%, transparent); }
+.ui-reveal .h1 { left: -20%; right: 25%; bottom: -60px; height: 130px; border-radius: 50%; background: color-mix(in srgb, var(--cta-ink) 70%, var(--cta-accent)); }
+.ui-reveal .h2 { left: 30%; right: -30%; bottom: -80px; height: 140px; border-radius: 50%; background: var(--cta-ink); }
+.ui-reveal .body { padding: 16px 18px 18px; }
+.ui-reveal .kicker { font-size: 12px; font-weight: 500; letter-spacing: .04em; opacity: .55; }
+.ui-reveal .title { margin: 4px 0 0; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.ui-reveal .drawer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--out); }
+.ui-reveal .drawer > div { overflow: hidden; }
+.ui-reveal .sum { margin: 8px 0 0; font-size: 14px; line-height: 1.45; opacity: .7; }
+.ui-reveal .read { appearance: none; border: 0; margin-top: 14px; padding: 0; display: inline-flex; align-items: center; gap: 6px; background: none; color: var(--cta-accent); font-weight: 600; cursor: pointer; }
+.ui-reveal .read svg { width: 16px; height: 16px; }
+.ui-reveal:is(:hover, :focus-within, .is-active) { transform: translateY(-4px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--cta-ink) 9%, transparent), 0 34px 50px -30px color-mix(in srgb, var(--cta-ink) 70%, transparent); }
+.ui-reveal:is(:hover, :focus-within, .is-active) .sun { transform: translateY(-38px); }
+.ui-reveal:is(:hover, :focus-within, .is-active) .h1 { transform: translateX(-14px); }
+.ui-reveal:is(:hover, :focus-within, .is-active) .h2 { transform: translateX(14px); }
+.ui-reveal:is(:hover, :focus-within, .is-active) .drawer { grid-template-rows: 1fr; }`,
+  html:`<article class="ui ui-reveal">
+  <div class="art" aria-hidden="true"><i class="sun"></i><i class="h1"></i><i class="h2"></i></div>
+  <div class="body">
+    <span class="kicker">Guide · 6 min read</span>
+    <p class="title">Designing calm interfaces</p>
+    <div class="drawer"><div>
+      <p class="sum">Why fewer, slower animations make products feel faster, and how to choose them.</p>
+      <button type="button" class="read">Read the guide ${ARROW}</button>
+    </div></div>
+  </div>
+</article>`
+},
+{
+  group:'carousels', no:'C07', name:'Snap Rail', cls:'ui-rail', kind:'ui', wide:true, setup: setupRail,
+  note:'A scroll-snapping shelf with arrow buttons, a progress bar that tracks the scroll and soft fading edges. Swipe, scroll or use the arrows.',
+  css:`.ui-rail { width: min(100%, 620px); color: var(--cta-ink); }
+.ui-rail .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.ui-rail .title { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.ui-rail .nav { display: flex; gap: 6px; }
+.ui-rail .nav button { appearance: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--cta-ink); color: var(--cta-paper); transition: transform .3s var(--spring), opacity .3s; }
+.ui-rail .nav button:hover:not(:disabled) { transform: scale(1.08); }
+.ui-rail .nav button:disabled { opacity: .25; cursor: default; }
+.ui-rail .nav svg { width: 18px; height: 18px; }
+.ui-rail .track { list-style: none; margin: 0; padding: 4px 0 18px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  -webkit-mask: linear-gradient(90deg, #000 85%, transparent); mask: linear-gradient(90deg, #000 85%, transparent); }
+.ui-rail .track::-webkit-scrollbar { display: none; }
+.ui-rail .track:focus-visible { outline: 2px solid var(--cta-accent); outline-offset: 2px; border-radius: 12px; }
+.ui-rail .slide { flex: 0 0 168px; scroll-snap-align: start; }
+.ui-rail .art { position: relative; display: block; height: 150px; overflow: hidden; border-radius: 14px; background: var(--c); transition: transform .5s var(--out); }
+.ui-rail .art::before { content: ""; position: absolute; width: 110px; height: 110px; right: -24px; bottom: -30px; border-radius: 50%; background: color-mix(in srgb, var(--cta-paper) 35%, transparent); transition: transform .7s var(--out); }
+.ui-rail .art::after { content: ""; position: absolute; width: 40px; height: 40px; left: 18px; top: 18px; border-radius: 10px; background: color-mix(in srgb, var(--cta-ink) 22%, transparent); transition: transform .7s var(--spring); }
+.ui-rail .slide:hover .art { transform: translateY(-4px); }
+.ui-rail .slide:hover .art::before { transform: scale(1.3); }
+.ui-rail .slide:hover .art::after { transform: rotate(45deg); }
+.ui-rail .slide b { display: block; margin-top: 10px; font-size: 14px; font-weight: 600; }
+.ui-rail .slide small { font-size: 13px; opacity: .55; }
+.ui-rail .bar { height: 3px; border-radius: 3px; background: color-mix(in srgb, var(--cta-ink) 12%, transparent); overflow: hidden; }
+.ui-rail .bar i { display: block; height: 100%; width: calc(var(--w, .3) * 100%); border-radius: inherit; background: var(--cta-ink);
+  transform: translateX(calc(var(--p, 0) * (1 / var(--w, .3) - 1) * 100%)); }`,
+  html:`<section class="ui ui-rail" aria-label="Featured collections">
+  <div class="head">
+    <p class="title">Featured collections</p>
+    <div class="nav"><button type="button" class="prev" aria-label="Previous collections">${UI_CHEV_L}</button><button type="button" class="next" aria-label="Next collections">${UI_CHEV_R}</button></div>
+  </div>
+  <ul class="track" tabindex="0" aria-label="Collections, scrollable">
+    <li class="slide" style="--c: var(--cta-accent)"><span class="art" aria-hidden="true"></span><b>Morning rituals</b><small>12 items</small></li>
+    <li class="slide" style="--c: var(--cta-hot)"><span class="art" aria-hidden="true"></span><b>Deep work</b><small>8 items</small></li>
+    <li class="slide" style="--c: var(--cta-pop)"><span class="art" aria-hidden="true"></span><b>Weekend reset</b><small>15 items</small></li>
+    <li class="slide" style="--c: color-mix(in srgb, var(--cta-accent) 55%, var(--cta-paper))"><span class="art" aria-hidden="true"></span><b>Quiet evenings</b><small>9 items</small></li>
+    <li class="slide" style="--c: color-mix(in srgb, var(--cta-ink) 85%, var(--cta-accent))"><span class="art" aria-hidden="true"></span><b>Night owls</b><small>11 items</small></li>
+    <li class="slide" style="--c: color-mix(in srgb, var(--cta-hot) 50%, var(--cta-pop))"><span class="art" aria-hidden="true"></span><b>Fresh starts</b><small>6 items</small></li>
+  </ul>
+  <div class="bar" aria-hidden="true"><i></i></div>
+</section>`
+},
+{
+  group:'carousels', no:'C08', name:'Cover Flow', cls:'ui-coverflow', kind:'ui', wide:true, setup: setupCoverflow, stage: UI_DARK,
+  note:'Album covers in 3D: the current one faces you, its neighbors turn away and reflect on the floor. Click a cover, the arrows or a dot, or use the arrow keys.',
+  css:`.ui-coverflow { width: min(100%, 620px); color: var(--cta-paper); }
+.ui-coverflow .ring { position: relative; height: 262px; perspective: 900px; transform-style: preserve-3d; }
+.ui-coverflow .cover { position: absolute; top: 0; left: 50%; width: 170px; margin-left: -85px; cursor: pointer; transition: transform .7s var(--out), opacity .5s; }
+.ui-coverflow .art { position: relative; display: block; height: 170px; overflow: hidden; border-radius: 10px; background: linear-gradient(135deg, var(--a), var(--b));
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .7); -webkit-box-reflect: below 3px linear-gradient(transparent 72%, rgba(0, 0, 0, .22)); }
+.ui-coverflow .art::before { content: ""; position: absolute; inset: 26%; border-radius: 50%; border: 10px solid color-mix(in srgb, var(--cta-paper) 30%, transparent); }
+.ui-coverflow .art::after { content: ""; position: absolute; inset: 46%; border-radius: 50%; background: color-mix(in srgb, var(--cta-paper) 70%, transparent); }
+.ui-coverflow .cover b, .ui-coverflow .cover small { display: block; text-align: center; opacity: 0; transition: opacity .4s; }
+.ui-coverflow .cover b { margin-top: 44px; font-size: 14px; font-weight: 600; }
+.ui-coverflow .cover small { font-size: 12px; color: color-mix(in srgb, var(--cta-paper) 60%, transparent); }
+.ui-coverflow .cover.now b, .ui-coverflow .cover.now small { opacity: 1; }
+.ui-coverflow .controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 10px; }
+.ui-coverflow .controls > button { appearance: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  color: var(--cta-paper); background: color-mix(in srgb, var(--cta-paper) 12%, transparent); transition: background .3s; }
+.ui-coverflow .controls > button:hover { background: color-mix(in srgb, var(--cta-paper) 22%, transparent); }
+.ui-coverflow .controls svg { width: 18px; height: 18px; }
+.ui-coverflow .dots { display: flex; gap: 2px; }
+.ui-coverflow .dots button { appearance: none; width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.ui-coverflow .dots button::before { content: ""; width: 6px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--cta-paper) 35%, transparent); transition: width .4s var(--spring), background .3s; }
+.ui-coverflow .dots button[aria-current]::before { width: 18px; background: var(--cta-pop); }
+.ui-coverflow .status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }`,
+  html:`<section class="ui ui-coverflow" aria-roledescription="carousel" aria-label="Album picks">
+  <div class="ring">
+    <div class="cover" style="--a: var(--cta-accent); --b: var(--cta-hot)"><span class="art" aria-hidden="true"></span><b>Night Drive</b><small>Synthwave</small></div>
+    <div class="cover" style="--a: var(--cta-pop); --b: var(--cta-accent)"><span class="art" aria-hidden="true"></span><b>Low Tide</b><small>Ambient</small></div>
+    <div class="cover" style="--a: var(--cta-hot); --b: var(--cta-pop)"><span class="art" aria-hidden="true"></span><b>Paper Moons</b><small>Indie pop</small></div>
+    <div class="cover" style="--a: var(--cta-ink); --b: var(--cta-accent)"><span class="art" aria-hidden="true"></span><b>Static Bloom</b><small>Lo-fi</small></div>
+    <div class="cover" style="--a: var(--cta-accent); --b: var(--cta-pop)"><span class="art" aria-hidden="true"></span><b>Slow Orbit</b><small>Jazz</small></div>
+  </div>
+  <div class="controls">
+    <button type="button" class="prev" aria-label="Previous album">${UI_CHEV_L}</button>
+    <div class="dots">
+      <button type="button" data-go="0" aria-label="Night Drive"></button><button type="button" data-go="1" aria-label="Low Tide"></button><button type="button" data-go="2" aria-label="Paper Moons"></button><button type="button" data-go="3" aria-label="Static Bloom"></button><button type="button" data-go="4" aria-label="Slow Orbit"></button>
+    </div>
+    <button type="button" class="next" aria-label="Next album">${UI_CHEV_R}</button>
+  </div>
+  <p class="status" aria-live="polite"></p>
+</section>`
+},
+{
+  group:'carousels', no:'C09', name:'Swipe Deck', cls:'ui-swipe', kind:'ui', setup: setupSwipe,
+  note:'Drag the top card left or right to throw it: it tilts as you drag and stamps itself Skip or Save. The buttons and arrow keys do the same.',
+  css:`.ui-swipe { width: 250px; max-width: 100%; color: var(--cta-ink); }
+.ui-swipe .pile { position: relative; height: 310px; }
+.ui-swipe .scard { position: absolute; inset: 0; overflow: hidden; border-radius: 20px; background: var(--cta-paper); touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--cta-ink) 8%, transparent), 0 20px 34px -24px color-mix(in srgb, var(--cta-ink) 70%, transparent);
+  transition: transform .5s var(--spring), opacity .4s; }
+.ui-swipe .scard[data-pos="0"] { cursor: grab; }
+.ui-swipe .scard[data-pos="1"] { transform: translateY(12px) scale(.95); }
+.ui-swipe .scard[data-pos="2"] { transform: translateY(24px) scale(.9); }
+.ui-swipe .scard[data-pos="3"] { transform: translateY(24px) scale(.9); opacity: 0; }
+.ui-swipe .scard.dragging { cursor: grabbing; transition: none; }
+.ui-swipe .scard.flying { transition: transform .38s cubic-bezier(.4, 0, 1, 1), opacity .38s; }
+.ui-swipe .art { position: relative; display: block; height: 220px; overflow: hidden; background: linear-gradient(180deg, var(--a), var(--b)); }
+.ui-swipe .art::before { content: ""; position: absolute; left: 50%; top: 58%; width: 70px; height: 70px; margin-left: -35px; border-radius: 50%; background: var(--sun); }
+.ui-swipe .art::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -55px; height: 120px; border-radius: 50%; background: var(--land); }
+.ui-swipe .scard b { display: block; padding: 14px 16px 0; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.ui-swipe .scard small { display: block; padding: 2px 16px; font-size: 13px; opacity: .6; }
+.ui-swipe .stamp { position: absolute; top: 18px; padding: 4px 10px; border: 3px solid; border-radius: 8px; font-size: 18px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: var(--cta-paper); }
+.ui-swipe .stamp.yes { left: 16px; color: var(--cta-accent); transform: rotate(-12deg); opacity: clamp(0, var(--p, 0) * 1.4, 1); }
+.ui-swipe .stamp.no { right: 16px; color: var(--cta-hot); transform: rotate(12deg); opacity: clamp(0, var(--p, 0) * -1.4, 1); }
+.ui-swipe .btns { display: flex; justify-content: center; gap: 18px; margin-top: 30px; }
+.ui-swipe .btns button { appearance: none; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: var(--cta-paper);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--cta-ink) 10%, transparent), 0 10px 20px -12px color-mix(in srgb, var(--cta-ink) 60%, transparent); transition: transform .3s var(--spring); }
+.ui-swipe .btns button:hover { transform: scale(1.1); }
+.ui-swipe .btns button:active { transform: scale(.92); }
+.ui-swipe .btns svg { width: 22px; height: 22px; }
+.ui-swipe .btns .no { color: var(--cta-hot); }
+.ui-swipe .btns .yes { color: var(--cta-accent); }
+.ui-swipe .status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }`,
+  html:`<section class="ui ui-swipe" aria-label="Pick your next trip">
+  <div class="pile">
+    <article class="scard" data-name="Lisbon" style="--a: var(--cta-hot); --b: var(--cta-pop); --sun: var(--cta-paper); --land: var(--cta-accent)"><span class="art" aria-hidden="true"></span><b>Lisbon</b><small>Tiles, trams and long sunsets</small><span class="stamp yes" aria-hidden="true">Save</span><span class="stamp no" aria-hidden="true">Skip</span></article>
+    <article class="scard" data-name="Kyoto" style="--a: var(--cta-ink); --b: var(--cta-accent); --sun: var(--cta-pop); --land: color-mix(in srgb, var(--cta-ink) 80%, var(--cta-accent))"><span class="art" aria-hidden="true"></span><b>Kyoto</b><small>Temples, gardens and quiet lanes</small><span class="stamp yes" aria-hidden="true">Save</span><span class="stamp no" aria-hidden="true">Skip</span></article>
+    <article class="scard" data-name="Oaxaca" style="--a: var(--cta-pop); --b: var(--cta-hot); --sun: var(--cta-paper); --land: color-mix(in srgb, var(--cta-hot) 60%, var(--cta-ink))"><span class="art" aria-hidden="true"></span><b>Oaxaca</b><small>Markets, mezcal and mountains</small><span class="stamp yes" aria-hidden="true">Save</span><span class="stamp no" aria-hidden="true">Skip</span></article>
+    <article class="scard" data-name="Reykjavík" style="--a: color-mix(in srgb, var(--cta-accent) 40%, var(--cta-paper)); --b: var(--cta-paper); --sun: var(--cta-hot); --land: var(--cta-ink)"><span class="art" aria-hidden="true"></span><b>Reykjavík</b><small>Hot springs and midnight sun</small><span class="stamp yes" aria-hidden="true">Save</span><span class="stamp no" aria-hidden="true">Skip</span></article>
+  </div>
+  <div class="btns">
+    <button type="button" class="no" aria-label="Skip this trip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    <button type="button" class="yes" aria-label="Save this trip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.4 2.5h1.8c.8-1.3 2.3-2.5 4.4-2.5 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"></path></svg></button>
+  </div>
+  <p class="status" aria-live="polite"></p>
+</section>`
+},
+{
+  group:'carousels', no:'C10', name:'Story Reel', cls:'ui-stories', kind:'ui', setup: setupStories, stage: UI_DARK,
+  note:'Stories-style slides with segmented progress bars that fill and advance on their own. Hovering or focusing pauses them, tapping either side skips, and there’s a pause button.',
+  css:`.ui-stories { width: 240px; max-width: 100%; height: 360px; overflow: hidden; border-radius: 22px; color: var(--cta-paper); background: var(--cta-ink);
+  box-shadow: 0 30px 50px -30px rgba(0, 0, 0, .8), inset 0 0 0 1px color-mix(in srgb, var(--cta-paper) 10%, transparent); }
+.ui-stories .bars { position: absolute; z-index: 3; top: 12px; left: 12px; right: 12px; display: flex; gap: 4px; }
+.ui-stories .bars span { flex: 1; height: 3px; overflow: hidden; border-radius: 3px; background: color-mix(in srgb, var(--cta-paper) 28%, transparent); }
+.ui-stories .bars i { display: block; height: 100%; background: var(--cta-paper); transform: scaleX(0); transform-origin: left; }
+.ui-stories .bars .done i { transform: none; }
+.ui-stories .bars .now i { animation: ui-stories-fill 5s linear forwards; }
+.ui-stories:is(:hover, .paused, :has(:focus-visible)) .bars .now i { animation-play-state: paused; }
+.ui-stories .slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; visibility: hidden; opacity: 0;
+  background: radial-gradient(120% 70% at 80% 10%, var(--a), transparent 60%), radial-gradient(90% 60% at 0% 100%, var(--b), transparent 70%), var(--cta-ink);
+  transition: opacity .5s var(--out), visibility 0s .5s; }
+.ui-stories .slide.now { visibility: visible; opacity: 1; transition: opacity .5s var(--out); }
+.ui-stories .slide > * { transform: translateY(14px); opacity: 0; transition: transform .6s var(--out), opacity .5s; }
+.ui-stories .slide.now > * { transform: none; opacity: 1; }
+.ui-stories .slide.now > :nth-child(2) { transition-delay: .08s; }
+.ui-stories .slide.now > :nth-child(3) { transition-delay: .16s; }
+.ui-stories .kicker { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--cta-pop); }
+.ui-stories .title { margin: 8px 0 6px; font-size: 24px; font-weight: 700; line-height: 1.1; letter-spacing: -.03em; }
+.ui-stories .body { margin: 0; font-size: 14px; line-height: 1.45; opacity: .75; }
+.ui-stories .zone { appearance: none; position: absolute; z-index: 2; top: 0; bottom: 0; width: 40%; padding: 0; border: 0; background: none; cursor: pointer; }
+.ui-stories .zone.prev { left: 0; }
+.ui-stories .zone.next { right: 0; width: 60%; }
+.ui-stories .zone:focus-visible { outline-offset: -4px; border-radius: 18px; }
+.ui-stories .pause { appearance: none; position: absolute; z-index: 3; top: 24px; right: 12px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  color: var(--cta-paper); background: color-mix(in srgb, var(--cta-ink) 45%, transparent); }
+.ui-stories .pause svg { grid-area: 1 / 1; width: 14px; height: 14px; }
+.ui-stories .pause svg + svg, .ui-stories.paused .pause svg:first-child { display: none; }
+.ui-stories.paused .pause svg + svg { display: block; }
+@keyframes ui-stories-fill { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .ui-stories .bars .now i { transform: none; } }`,
+  html:`<section class="ui ui-stories" aria-roledescription="carousel" aria-label="What’s new">
+  <div class="bars" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+  <div class="slide" style="--a: var(--cta-accent); --b: var(--cta-hot)"><span class="kicker">01 · New</span><p class="title">Dark mode, everywhere</p><p class="body">Every screen, redrawn for late nights.</p></div>
+  <div class="slide" style="--a: var(--cta-hot); --b: var(--cta-pop)"><span class="kicker">02 · Faster</span><p class="title">Twice as quick to load</p><p class="body">We rebuilt the engine from the ground up.</p></div>
+  <div class="slide" style="--a: var(--cta-pop); --b: var(--cta-accent)"><span class="kicker">03 · Together</span><p class="title">Edit with your team</p><p class="body">See everyone’s cursor, live.</p></div>
+  <div class="slide" style="--a: var(--cta-accent); --b: var(--cta-pop)"><span class="kicker">04 · Yours</span><p class="title">Make it your own</p><p class="body">Themes, shortcuts and layouts that stick.</p></div>
+  <button type="button" class="zone prev" aria-label="Previous story"></button>
+  <button type="button" class="zone next" aria-label="Next story"></button>
+  <button type="button" class="pause" aria-label="Pause stories" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></button>
+</section>`
+},
+{
+  group:'carousels', no:'C11', name:'Gallery Wipe', cls:'ui-gallery', kind:'ui', wide:true, setup: setupGallery,
+  note:'A product gallery: pick a thumbnail and the new view wipes in from the side you’re heading, while an underline glides to your pick. Arrow keys move between thumbnails.',
+  css:`.ui-gallery { --i: 0; display: grid; grid-template-columns: 1fr; gap: 12px; width: min(100%, 420px); color: var(--cta-ink); }
+.ui-gallery .view { position: relative; height: 240px; overflow: hidden; border-radius: 18px; background: color-mix(in srgb, var(--cta-ink) 6%, var(--cta-paper)); }
+.ui-gallery .shot { position: absolute; inset: 0; display: grid; place-items: center; background: var(--bg); clip-path: inset(0 0 0 100%); }
+.ui-gallery .shot.now { z-index: 2; clip-path: inset(0); transition: clip-path .65s cubic-bezier(.7, 0, .2, 1); }
+.ui-gallery .shot.was { z-index: 1; clip-path: inset(0); }
+.ui-gallery.rev .shot:not(.now):not(.was) { clip-path: inset(0 100% 0 0); }
+.ui-gallery .obj { position: relative; width: 150px; height: 90px; border-radius: 48px 48px 22px 22px; background: var(--cta-ink); transform: rotate(var(--r)) scale(var(--s));
+  box-shadow: 0 30px 30px -20px color-mix(in srgb, var(--cta-ink) 60%, transparent); transition: transform .9s var(--out); }
+.ui-gallery .obj::before { content: ""; position: absolute; left: 18px; right: 18px; bottom: 14px; height: 10px; border-radius: 5px; background: var(--cta-paper); }
+.ui-gallery .obj::after { content: ""; position: absolute; top: -18px; left: 34px; width: 44px; height: 44px; border-radius: 50%; background: var(--cta-pop); box-shadow: 46px 10px 0 -10px var(--cta-hot); }
+.ui-gallery .shot:not(.now) .obj { transform: rotate(var(--r)) scale(calc(var(--s) * .9)); }
+.ui-gallery .idx { position: absolute; z-index: 3; right: 12px; bottom: 12px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+  background: var(--cta-paper); box-shadow: 0 0 0 1px color-mix(in srgb, var(--cta-ink) 10%, transparent); }
+.ui-gallery .thumbs { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-bottom: 8px; }
+.ui-gallery .thumbs button { appearance: none; height: 58px; padding: 0; border: 0; border-radius: 10px; cursor: pointer; background: var(--bg); opacity: .55; transition: opacity .3s, transform .3s var(--spring); }
+.ui-gallery .thumbs button::before { content: ""; display: block; width: 34px; height: 20px; margin: auto; border-radius: 11px 11px 5px 5px; background: var(--cta-ink); transform: rotate(var(--r)); }
+.ui-gallery .thumbs button:hover { opacity: .85; transform: translateY(-2px); }
+.ui-gallery .thumbs button[aria-current] { opacity: 1; }
+.ui-gallery .line { position: absolute; left: 0; bottom: 0; width: calc((100% - 24px) / 4); height: 3px; border-radius: 3px; background: var(--cta-ink);
+  transform: translateX(calc(var(--i) * (100% + 8px))); transition: transform .55s var(--spring); }`,
+  html:`<section class="ui ui-gallery" aria-label="Product views">
+  <div class="view">
+    <div class="shot now" style="--bg: color-mix(in srgb, var(--cta-accent) 18%, var(--cta-paper)); --r: -8deg; --s: 1"><span class="obj" role="img" aria-label="Front view"></span></div>
+    <div class="shot" style="--bg: color-mix(in srgb, var(--cta-pop) 35%, var(--cta-paper)); --r: 6deg; --s: 1.15"><span class="obj" role="img" aria-label="Side view"></span></div>
+    <div class="shot" style="--bg: color-mix(in srgb, var(--cta-hot) 22%, var(--cta-paper)); --r: -22deg; --s: 1.45"><span class="obj" role="img" aria-label="Close-up"></span></div>
+    <div class="shot" style="--bg: color-mix(in srgb, var(--cta-ink) 12%, var(--cta-paper)); --r: 0deg; --s: .8"><span class="obj" role="img" aria-label="In the box"></span></div>
+    <span class="idx">1 / 4</span>
+  </div>
+  <div class="thumbs">
+    <button type="button" aria-label="Front view" aria-current="true" style="--bg: color-mix(in srgb, var(--cta-accent) 18%, var(--cta-paper)); --r: -8deg"></button>
+    <button type="button" aria-label="Side view" style="--bg: color-mix(in srgb, var(--cta-pop) 35%, var(--cta-paper)); --r: 6deg"></button>
+    <button type="button" aria-label="Close-up" style="--bg: color-mix(in srgb, var(--cta-hot) 22%, var(--cta-paper)); --r: -22deg"></button>
+    <button type="button" aria-label="In the box" style="--bg: color-mix(in srgb, var(--cta-ink) 12%, var(--cta-paper)); --r: 0deg"></button>
+    <span class="line" aria-hidden="true"></span>
+  </div>
+</section>`
+},
+{
+  group:'carousels', no:'C12', name:'Accordion Panels', cls:'ui-panels', kind:'ui', wide:true,
+  note:'A row of slim panels: hover or focus one and it stretches open to tell its story while the rest step aside. The first one rests open. Pure CSS.',
+  css:`.ui-panels { display: flex; gap: 8px; width: min(100%, 620px); height: 260px; }
+.ui-panels .panel { appearance: none; position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; padding: 0; border: 0; border-radius: 18px; cursor: pointer; text-align: left;
+  color: var(--cta-paper); background: linear-gradient(160deg, var(--a), var(--b)); transition: flex-grow .7s var(--out); }
+.ui-panels .panel::before { content: ""; position: absolute; width: 140px; height: 140px; right: -40px; top: -40px; border-radius: 50%; background: color-mix(in srgb, var(--cta-paper) 22%, transparent); transition: transform .9s var(--out); }
+.ui-panels .panel::after { content: ""; position: absolute; left: -20%; right: -20%; bottom: -60px; height: 150px; border-radius: 50%; background: color-mix(in srgb, var(--cta-ink) 55%, transparent); }
+.ui-panels .num { position: absolute; z-index: 1; left: 50%; bottom: 18px; transform: translateX(-50%); font-size: 13px; font-weight: 700; letter-spacing: .06em; transition: opacity .3s; }
+.ui-panels .txt { position: absolute; z-index: 1; text-shadow: 0 1px 12px color-mix(in srgb, var(--cta-ink) 40%, transparent); left: 20px; right: 20px; bottom: 18px; opacity: 0; transform: translateY(12px); transition: opacity .25s, transform .4s var(--out); }
+.ui-panels .txt b { display: block; font-size: 22px; font-weight: 700; letter-spacing: -.03em; white-space: nowrap; }
+.ui-panels .txt small { display: block; font-size: 13px; opacity: .8; white-space: nowrap; }
+.ui-panels .panel:is(:hover, :focus-visible, .is-active),
+.ui-panels:not(:hover):not(:focus-within) .panel:first-child { flex-grow: 5; }
+.ui-panels .panel:is(:hover, :focus-visible, .is-active)::before,
+.ui-panels:not(:hover):not(:focus-within) .panel:first-child::before { transform: translate(-30px, 30px) scale(1.4); }
+.ui-panels .panel:is(:hover, :focus-visible, .is-active) .txt,
+.ui-panels:not(:hover):not(:focus-within) .panel:first-child .txt { opacity: 1; transform: none; transition-delay: .2s; }
+.ui-panels .panel:is(:hover, :focus-visible, .is-active) .num,
+.ui-panels:not(:hover):not(:focus-within) .panel:first-child .num { opacity: 0; }
+.ui-panels .panel:focus-visible { outline-offset: 3px; }`,
+  html:`<div class="ui ui-panels">
+  <button type="button" class="panel" style="--a: var(--cta-hot); --b: var(--cta-pop)"><span class="num" aria-hidden="true">01</span><span class="txt"><b>Desert</b><small>12 trips · from $890</small></span></button>
+  <button type="button" class="panel" style="--a: var(--cta-accent); --b: color-mix(in srgb, var(--cta-accent) 40%, var(--cta-paper))"><span class="num" aria-hidden="true">02</span><span class="txt"><b>Coast</b><small>18 trips · from $640</small></span></button>
+  <button type="button" class="panel" style="--a: color-mix(in srgb, var(--cta-ink) 80%, var(--cta-pop)); --b: var(--cta-pop)"><span class="num" aria-hidden="true">03</span><span class="txt"><b>Forest</b><small>9 trips · from $520</small></span></button>
+  <button type="button" class="panel" style="--a: var(--cta-ink); --b: var(--cta-accent)"><span class="num" aria-hidden="true">04</span><span class="txt"><b>Alpine</b><small>7 trips · from $1,150</small></span></button>
+  <button type="button" class="panel" style="--a: color-mix(in srgb, var(--cta-hot) 70%, var(--cta-ink)); --b: var(--cta-hot)"><span class="num" aria-hidden="true">05</span><span class="txt"><b>Canyon</b><small>5 trips · from $780</small></span></button>
+</div>`
+},
+];
+
+const ALL = [...BUTTONS, ...COMPONENTS];
+
+/* ============================================================
    Code generators
    ============================================================ */
 function scriptParts(b){
@@ -3856,10 +4641,11 @@ function scriptParts(b){
 let includeBase = true;
 try { includeBase = localStorage.getItem('button-lab-include-base') !== 'off'; } catch (e) {}
 function cssFor(b){
-  return includeBase ? `${baseCSS()}\n\n${b.css}\n\n${REDUCED}` : b.css;
+  if (!includeBase) return b.css;
+  return b.kind === 'ui' ? `${baseCSS().replace(BASE, UI_BASE)}\n\n${b.css}\n\n${UI_REDUCED}` : `${baseCSS()}\n\n${b.css}\n\n${REDUCED}`;
 }
 function sharedBase(){
-  return `<!-- Button Lab shared base: paste once per page, then copy buttons with "Include shared base" turned off -->\n<style>\n${baseCSS()}\n\n${REDUCED}\n</style>\n\n<script>\n${makeSpring.toString()}\n<\/script>\n`;
+  return `<!-- The Lab shared base: paste once per page, then copy buttons with "Include shared base" turned off -->\n<style>\n${baseCSS()}\n\n${UI_BASE}\n\n${REDUCED}\n\n${UI_REDUCED}\n</style>\n\n<script>\n${makeSpring.toString()}\n<\/script>\n`;
 }
 function htmlSnippet(b){
   let out = `<style>\n${cssFor(b)}\n</style>\n\n${b.html}\n`;
@@ -3907,10 +4693,11 @@ function reactSnippet(b){
   const tpl = document.createElement('template');
   tpl.innerHTML = b.html.trim();
   let jsx = [...tpl.content.childNodes].filter(n => n.nodeType === 1).map(n => toJSX(n, 2)).join('\n');
-  const comp = b.name.replace(/[^A-Za-z0-9 ]/g, '').split(' ').map(w => w[0].toUpperCase() + w.slice(1)).join('') + 'Button';
+  const comp = b.name.replace(/[^A-Za-z0-9 ]/g, '').split(' ').map(w => w[0].toUpperCase() + w.slice(1)).join('') + (b.kind === 'ui' ? '' : 'Button');
   const css = cssFor(b).replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${');
   if (b.setup){
-    jsx = jsx.replace(`className="cta ${b.cls}"`, `ref={ref} className="cta ${b.cls}"`);
+    const root = `className="${b.kind === 'ui' ? 'ui' : 'cta'} ${b.cls}"`;
+    jsx = jsx.replace(root, `ref={ref} ${root}`);
     return `import React, { useEffect, useRef } from "react";
 
 const css = \`
@@ -3956,34 +4743,62 @@ const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const ICON_CODE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"></path></svg>';
 const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>';
 
-document.getElementById('cta-styles').textContent = [baseCSS(), ...BUTTONS.map(b => b.css), REDUCED].join('\n\n');
-document.getElementById('count').textContent = `${BUTTONS.length} buttons`;
+document.getElementById('cta-styles').textContent = [baseCSS(), ...BUTTONS.map(b => b.css), REDUCED, UI_BASE, ...COMPONENTS.map(b => b.css), UI_REDUCED].join('\n\n');
+const catOf = g => g.cat || 'buttons';
+const countIn = cat => ALL.filter(b => catOf(GROUPS.find(g => g.id === (b.group || 'dot'))) === cat).length;
+document.getElementById('count').textContent = `${ALL.length} components`;
 
 const refreshers = [];
 const groupsEl = document.getElementById('groups');
 const gridFor = {};
-GROUPS.forEach(g => {
-  const sec = document.createElement('section');
-  sec.className = 'group';
-  sec.id = 'group-' + g.id;
-  sec.setAttribute('aria-labelledby', 'group-' + g.id + '-title');
-  sec.innerHTML = `<div class="group-head"><h2 id="group-${g.id}-title">${g.title}</h2><p>${g.note}</p></div><div class="grid"></div>`;
-  groupsEl.appendChild(sec);
-  gridFor[g.id] = sec.querySelector('.grid');
+CATEGORIES.forEach(c => {
+  const cat = document.createElement('section');
+  cat.className = 'cat';
+  cat.id = 'cat-' + c.id;
+  cat.setAttribute('aria-labelledby', 'cat-' + c.id + '-title');
+  cat.innerHTML = `<div class="cat-head"><h2 id="cat-${c.id}-title">${c.title}</h2><span>${countIn(c.id)} pieces</span><p>${c.note}</p></div>`;
+  groupsEl.appendChild(cat);
+  GROUPS.filter(g => catOf(g) === c.id).forEach(g => {
+    const sec = document.createElement('section');
+    sec.className = 'group';
+    sec.id = 'group-' + g.id;
+    sec.setAttribute('aria-labelledby', 'group-' + g.id + '-title');
+    sec.innerHTML = `<div class="group-head"><h3 id="group-${g.id}-title">${g.title}</h3><p>${g.note}</p></div><div class="grid"></div>`;
+    cat.appendChild(sec);
+    gridFor[g.id] = sec.querySelector('.grid');
+  });
 });
 
-BUTTONS.forEach(b => {
+// Category filter: show everything, or one category at a time.
+const catsEl = document.getElementById('cats');
+function showCategory(id) {
+  CATEGORIES.forEach(c => { document.getElementById('cat-' + c.id).hidden = id !== 'all' && id !== c.id; });
+  catsEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === id)));
+}
+catsEl.innerHTML = [{ id:'all', title:'Everything', n: ALL.length }, ...CATEGORIES.map(c => ({ ...c, n: countIn(c.id) }))]
+  .map(c => `<button type="button" data-cat="${c.id}" aria-pressed="false">${c.title} <span>${c.n}</span></button>`).join('');
+catsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showCategory(b.dataset.cat); });
+showCategory('all');
+// A link into a hidden category shows everything again.
+function revealHash() {
+  const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (t && t.closest('.cat[hidden]')) showCategory('all');
+}
+addEventListener('hashchange', revealHash);
+revealHash();
+
+ALL.forEach(b => {
   const grid = gridFor[b.group || 'dot'];
   const code = {};
   const build = () => { code.html = htmlSnippet(b); code.react = reactSnippet(b); };
   build();
   const card = document.createElement('article');
-  card.className = 'card';
+  card.className = 'card' + (b.kind === 'ui' ? ' ui-spec' : '') + (b.wide ? ' wide' : '');
   card.id = b.cls;
   card.innerHTML = `
     <div class="stage"${b.stage || b.stageCss ? ` style="${b.stage ? `background:${b.stage};` : ''}${b.stageCss || ''}"` : ''}>${b.html}</div>
     <div class="meta">
-      <div class="row"><span class="no">${b.no}</span><h3>${b.name}</h3><span class="tap-hint">Tap to preview</span></div>
+      <div class="row"><span class="no">${b.no}</span><h4>${b.name}</h4><span class="tap-hint">${b.kind === 'ui' ? 'Tap to try' : 'Tap to preview'}</span></div>
       <p>${b.note}</p>
     </div>
     <div class="actions">
@@ -4049,12 +4864,14 @@ if ('IntersectionObserver' in window) {
 
 // Jump links and shared-base controls.
 const jumpSel = document.getElementById('jump');
-jumpSel.innerHTML = '<option value="">Jump to a section…</option>' + GROUPS.map(g => `<option value="group-${g.id}">${g.title}</option>`).join('');
+jumpSel.innerHTML = '<option value="">Jump to a section…</option>' + CATEGORIES.map(c => `<optgroup label="${c.title}">` +
+  GROUPS.filter(g => catOf(g) === c.id).map(g => `<option value="group-${g.id}">${g.title}</option>`).join('') + '</optgroup>').join('');
 jumpSel.addEventListener('change', () => {
   const id = jumpSel.value;
   jumpSel.value = '';
   if (!id) return;
   location.hash = id;
+  revealHash();
   const target = document.getElementById(id);
   if (target) target.scrollIntoView({ block: 'start' });
 });

@@ -1,16 +1,17 @@
 # The Lab
 
-**111 animated call-to-action buttons. Preview them live, recolor all of them at once, and copy any one as HTML + CSS or a React component.**
+**An interaction library: 111 animated buttons plus 12 cards and carousels. Preview them live, recolor all of them at once, and copy any one as HTML + CSS or a React component.**
 
 **[Open the live site →](https://the-lab.rmgtx.workers.dev)**
 
 ![The Lab: the button library with its top bar](docs/preview.png)
 
-The Lab is a single-page library of interactive buttons, from quiet hover states to spring physics, water ripples and click feedback. Every button reads from one shared five-color palette, so you can see the whole collection in your brand's colors before you copy a thing.
+The Lab is a single-page library of interactive pieces for websites and products: buttons, from quiet hover states to spring physics, water ripples and click feedback, plus cards and carousels that tilt, flip, swipe and glide. Everything reads from one shared five-color palette, so you can see the whole collection in your brand's colors before you copy a thing.
 
 ## Highlights
 
-- **111 buttons in 17 sections**, each with a short description of what it does
+- **123 components in two categories:** 111 buttons in 17 sections, and 12 cards & carousels in 2 sections, each with a short description of what it does
+- **Category filter:** show everything, or just buttons or just cards & carousels
 - **Live palette:** five color variables (Ink, Paper, Accent, Pop, Signal) plus a preview background, all editable with color pickers
 - **Randomizer with locks:** generate a matching palette in one click, and lock any color you want to keep
 - **Presets:** Default, Midnight, Sunset, Forest and Mono
@@ -21,6 +22,8 @@ The Lab is a single-page library of interactive buttons, from quiet hover states
 - **Works on phones:** tap any button to preview its effect
 
 ## The sections
+
+### Buttons
 
 | Section | Buttons | What it does |
 | --- | --- | --- |
@@ -41,6 +44,15 @@ The Lab is a single-page library of interactive buttons, from quiet hover states
 | Folds & Corners | 6 | Dog-eared corners, a page curl, a viewfinder, an envelope, filling corners and a folded ribbon |
 | Stars & Sparkle | 5 | Bursting stars, a self-drawing constellation, shooting stars, a twinkling night sky and a supernova click |
 | 3D | 6 | A rolling cube, an extruded block, a flipping card, a split-flap departure board, an arcade button and a ringed planet |
+
+### Cards & Carousels
+
+| Section | Pieces | What it does |
+| --- | --- | --- |
+| Cards | 6 | A holographic foil card that tilts, a feature grid sharing one light, a pricing card that flips, a deck that fans open, a comet circling the border and an illustration that wakes up |
+| Carousels | 6 | A scroll-snapping shelf, 3D cover flow, a swipe deck, stories with progress bars and a pause button, a wipe-in product gallery and accordion panels |
+
+Every carousel works with a keyboard: arrow keys, real buttons, and status announcements for screen readers. Cards & carousels use their own shared base (the `.ui` class) and aren't part of the button workbench.
 
 ![All 111 buttons in their hover states](docs/gallery.png)
 
@@ -130,7 +142,9 @@ Each button is one entry in the `BUTTONS` list inside `index.html`:
 }
 ```
 
-The page builds the card, the live preview, the code panel and both copy formats from that entry. Sections live in the `GROUPS` list just above it.
+The page builds the card, the live preview, the code panel and both copy formats from that entry. Sections live in the `GROUPS` list just above it, and each section names its category from `CATEGORIES`.
+
+Cards and carousels live in the `COMPONENTS` list. Entries look the same, with `kind: 'ui'`, a root element with the classes `ui ui-yourname`, and an optional `wide: true` to give the preview two columns.
 
 ## Browser support
 
@@ -163,7 +177,8 @@ npm test
 Use a current Node LTS release (Node 24.15 or newer in the 24.x line).
 Checks cover reload persistence, immutable favorites, tray capacity and replacement,
 storage failures, state semantics, scoped/escaped HTML, React props, and clipboard
-fallback. Every registry entry is compiled as React and initialized as standalone HTML. Browser checks should
+fallback. Every registry entry is compiled as React and initialized as standalone HTML. Cards & carousels
+are also checked for the category filter, inert flip sides, keyboard control and live announcements. Browser checks should
 also cover keyboard focus and narrow layouts; DOM tests do not verify layout.
 
 ## License
